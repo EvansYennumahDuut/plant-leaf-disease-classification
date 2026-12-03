@@ -1,0 +1,22 @@
+# Dataset and generated outputs
+PlantVillage-Dataset/
+runs/
+splits/
+
+# Model weights (attach to a GitHub Release instead; resnet50 is ~94 MB)
+*.pt
+*.pth
+
+# Python / Jupyter
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+.env
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
