@@ -1,0 +1,44 @@
+{
+  "accuracy": 0.9924378364521917,
+  "macro_f1": 0.9905610187615126,
+  "macro_precision": 0.990491057662658,
+  "macro_recall": 0.9906310404561829,
+  "roc_auc": 0.9993425867219089,
+  "per_class": {
+    "healthy": {
+      "precision": 0.9861239592969473,
+      "recall": 0.9865802869042111,
+      "f1": 0.9863520703215359,
+      "support": 2161
+    },
+    "diseased": {
+      "precision": 0.9948581560283688,
+      "recall": 0.9946817940081546,
+      "f1": 0.9947699672014892,
+      "support": 5641
+    }
+  },
+  "confusion_matrix": [
+    [
+      2132,
+      29
+    ],
+    [
+      30,
+      5611
+    ]
+  ],
+  "model": "capsnet",
+  "num_test_images": 7802,
+  "total_params": 895488,
+  "trainable_params": 895488,
+  "inference_ms_per_image": 1.0871306092027995,
+  "device": "cuda",
+  "best_epoch": 26,
+  "train_seconds": 2458.166325841,
+  "epochs_run": 29,
+  "img_size": 64,
+  "freeze_backbone": false,
+  "pretrained": true,
+  "subset": 1.0
+}

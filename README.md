@@ -5,7 +5,7 @@ Binary **healthy vs diseased** leaf classification on the
 Capsule Network, MobileNetV2 and ResNet50 trained under the same pipeline and tested on the
 same held-out images.
 
-Built as a group project for CSC 407 (Group 22). See [Team](#team).
+Built for the CSC 407 Group 22 project. See [Author and group](#author-and-group).
 
 ## Results
 
@@ -23,6 +23,13 @@ Test set: 7,802 images (2,161 healthy, 5,641 diseased). "Diseased" is the positi
   (see [Limitations](#limitations)).
 - **Training CapsNet longer helped.** Raising its budget from 10 to 30 epochs cut its test
   errors from 143 to 59. Early stopping ended that run at epoch 29, with the best epoch at 26.
+
+![Test-set metrics by model](results/comparison/metrics_comparison.png)
+
+![Confusion matrices, normalised by true class](results/comparison/confusion_matrices_all_models.png)
+
+Full write-up: [results report](results/Group22_PlantLeaf_Results_Report.docx). Per-model
+metrics, predictions and curves are in [`results/`](results/).
 
 ## What makes the evaluation trustworthy
 
@@ -100,13 +107,19 @@ and run the cells in order. Results are saved to Google Drive.
 - **CapsNet scores aren't calibrated probabilities.** They are normalised capsule lengths.
   ROC-AUC and the thresholded metrics are unaffected.
 
-## Team
+## Author and group
 
-CSC 407, Group 22:
+Implemented by **Evans Yennumah Duut**
+([@EvansYennumahDuut](https://github.com/EvansYennumahDuut)) for the CSC 407 (AI Essentials)
+Group 22 project.
 
-- _Name_ (`@github-handle`): role / contribution
-- _Name_ (`@github-handle`): role / contribution
-- _Name_ (`@github-handle`): role / contribution
+Group 22 members:
+
+- Aliyu Muhammed Kamil
+- Faith Lambon Niburman
+- Shaban Kwao Manoh
+- Kopaal Isaac
+- Evans Yennumah Duut
 
 ## Acknowledgements
 

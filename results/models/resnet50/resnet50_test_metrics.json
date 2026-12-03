@@ -1,0 +1,44 @@
+{
+  "accuracy": 0.9987182773647783,
+  "macro_f1": 0.9983994873107777,
+  "macro_precision": 0.9985420130955345,
+  "macro_recall": 0.998257206751554,
+  "roc_auc": 0.9999895817960671,
+  "per_class": {
+    "healthy": {
+      "precision": 0.9981472904122278,
+      "recall": 0.9972235076353541,
+      "f1": 0.9976851851851852,
+      "support": 2161
+    },
+    "diseased": {
+      "precision": 0.998936735778841,
+      "recall": 0.9992909058677539,
+      "f1": 0.9991137894363701,
+      "support": 5641
+    }
+  },
+  "confusion_matrix": [
+    [
+      2155,
+      6
+    ],
+    [
+      4,
+      5637
+    ]
+  ],
+  "model": "resnet50",
+  "num_test_images": 7802,
+  "total_params": 23512130,
+  "trainable_params": 23512130,
+  "inference_ms_per_image": 3.7960177935144452,
+  "device": "cuda",
+  "best_epoch": 7,
+  "train_seconds": 2796.7272764,
+  "epochs_run": 10,
+  "img_size": 224,
+  "freeze_backbone": false,
+  "pretrained": true,
+  "subset": 1.0
+}
