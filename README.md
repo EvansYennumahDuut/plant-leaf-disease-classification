@@ -31,6 +31,11 @@ Test set: 7,802 images (2,161 healthy, 5,641 diseased). "Diseased" is the positi
 Full write-up: [results report](results/Group22_PlantLeaf_Results_Report.docx). Per-model
 metrics, predictions and curves are in [`results/`](results/).
 
+**Trained weights** for all four models are attached to the
+[v1.0 release](https://github.com/EvansYennumahDuut/plant-leaf-disease-classification/releases/tag/v1.0),
+together with loading instructions and SHA-256 checksums. To test one, download it and run
+`python evaluate.py --checkpoint resnet50_best.pt`.
+
 ## What makes the evaluation trustworthy
 
 - **Split by physical leaf.** PlantVillage contains several photos of the same leaf. Using the

@@ -29,6 +29,5 @@ results/
 
 Naming: lowercase snake_case, and every file starts with its model name.
 
-The model weights (`*_best.pt`) are not in the repository. ResNet50's is about 94 MB, close to
-GitHub's 100 MB file limit. Retrain them with `train.py`, or get them from the project's GitHub
-Releases if they have been attached there.
+The model weights (`*_best.pt`) are not in the repository itself. Download them from the
+[v1.0 release](https://github.com/EvansYennumahDuut/plant-leaf-disease-classification/releases/tag/v1.0).
