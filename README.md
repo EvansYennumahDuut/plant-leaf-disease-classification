@@ -70,7 +70,7 @@ together with loading instructions and SHA-256 checksums. To test one, download 
 ├── models.py        CapsNet (dynamic routing + margin loss), MobileNetV2, ResNet50
 ├── train.py         training loop (AdamW, cosine LR, AMP, early stopping), then test
 ├── evaluate.py      metrics, confusion matrix, ROC curve, per-image predictions
-├── compare.py       side-by-side table and comparison charts for all trained models
+├── compare.py       side-by-side table, AUC per split and comparison charts
 ├── roc_by_split.py  per-model ROC curves on the train, val and test splits
 ├── countimages.py   image counts per class / label
 ├── common.py        seeding, device selection, parameter counting
@@ -93,6 +93,11 @@ cd PlantVillage-Dataset && git sparse-checkout set raw/color && cd ..
 python train.py --model capsnet --epochs 30 --batch-size 64
 python train.py --model mobilenetv2 --epochs 10 --batch-size 64
 python train.py --model resnet50 --epochs 10 --batch-size 64
+
+# ROC curves on train, val and test: one chart per model
+for m in capsnet mobilenetv2 resnet50; do
+  python roc_by_split.py --checkpoint runs/$m/best.pt --name $m --out runs/$m
+done
 python compare.py          # writes runs/comparison/
 
 # Quick CPU smoke test on 10% of the data

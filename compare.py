@@ -1,11 +1,13 @@
 """Compare all trained models side by side.
 
-Reads runs/<model>/test_metrics.json and test_predictions.csv for every model
-that has been trained and writes to runs/comparison/:
+Reads runs/<model>/test_metrics.json for every model that has been trained and
+writes to runs/comparison/:
     comparison.csv / comparison.md   metrics table
-    roc_comparison.png               all ROC curves on one plot
+    roc_auc_by_split.csv             ROC-AUC on train, val and test (needs roc_by_split.py)
     metrics_comparison.png           grouped bar chart of the metrics
     confusion_matrices.png           normalised confusion matrices side by side
+
+ROC curves are drawn separately for each model by roc_by_split.py.
 
 Usage:
     python compare.py
@@ -19,7 +21,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-from sklearn.metrics import ConfusionMatrixDisplay, roc_curve
+from sklearn.metrics import ConfusionMatrixDisplay, roc_auc_score
 
 from data import CLASS_NAMES
 from models import MODEL_NAMES
@@ -73,22 +75,22 @@ def main():
                            "display.float_format", "{:.4f}".format):
         print(table.to_string(index=False))
 
-    # ROC curves
-    fig, ax = plt.subplots(figsize=(6, 6))
-    for name, r in results.items():
-        preds = args.runs_dir / name / "test_predictions.csv"
-        if preds.exists():
-            p = pd.read_csv(preds)
-            fpr, tpr, _ = roc_curve(p["y_true"], p["p_diseased"])
-            ax.plot(fpr, tpr, label=f"{DISPLAY[name]} (AUC = {r['roc_auc']:.4f})")
-    ax.plot([0, 1], [0, 1], "k--", linewidth=0.8)
-    ax.set_xlabel("False positive rate")
-    ax.set_ylabel("True positive rate (diseased)")
-    ax.set_title("ROC curves - test set")
-    ax.legend(loc="lower right")
-    fig.tight_layout()
-    fig.savefig(out / "roc_comparison.png", dpi=150)
-    plt.close(fig)
+    # ROC-AUC on every split (the curves are drawn per model by roc_by_split.py)
+    auc_rows = []
+    for name in results:
+        for split in ("train", "val", "test"):
+            preds = args.runs_dir / name / f"{name}_{split}_predictions.csv"
+            if preds.exists():
+                p = pd.read_csv(preds)
+                auc_rows.append({"model": name, "split": split, "images": len(p),
+                                 "roc_auc": roc_auc_score(p["y_true"], p["p_diseased"])})
+    if auc_rows:
+        auc_table = pd.DataFrame(auc_rows)
+        auc_table.to_csv(out / "roc_auc_by_split.csv", index=False)
+        print("\nROC-AUC on each split")
+        print(auc_table.to_string(index=False, float_format="{:.6f}".format))
+    else:
+        print("\nNo per-split predictions yet: run roc_by_split.py for each model first.")
 
     # Grouped bar chart
     fig, ax = plt.subplots(figsize=(10, 5))
