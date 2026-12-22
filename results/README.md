@@ -10,7 +10,6 @@ results/
     model_comparison.csv / .md          side-by-side metrics table
     roc_auc_by_split.csv                ROC-AUC of every model on train, val and test
     metrics_comparison.png              grouped bar chart
-    roc_curves_all_models.png
     confusion_matrices_all_models.png
   models/
     capsnet/                            final Capsule Network (max 30 epochs)
