@@ -44,7 +44,7 @@ is little sign of overfitting on this dataset. ROC curves per model:
 [ResNet50](results/models/resnet50/resnet50_roc_by_split.png),
 [CapsNet baseline](results/models/capsnet_baseline_10ep/capsnet_baseline_10ep_roc_by_split.png).
 
-Full write-up: [results report](results/Group22_PlantLeaf_Results_Report.docx). Slides: [presentation](presentation/Group22_PlantLeaf_Presentation.pptx). Per-model
+Full write-up: [term paper](paper/Group22_PlantLeaf_TermPaper.docx) and [results report](results/Group22_PlantLeaf_Results_Report.docx). Slides: [presentation](presentation/Group22_PlantLeaf_Presentation.pptx). Per-model
 metrics, predictions and curves are in [`results/`](results/).
 
 **Trained weights** for all four models are attached to the
@@ -76,6 +76,7 @@ together with loading instructions and SHA-256 checksums. To test one, download 
 ├── common.py        seeding, device selection, parameter counting
 ├── notebooks/
 │   └── Group22_PlantLeaf_Colab.ipynb   end-to-end Colab runner (T4 GPU)
+├── paper/           term paper (Word)
 ├── presentation/    slides with speaker notes (PowerPoint)
 └── results/         final metrics, charts and report (see results/README.md)
 ```
