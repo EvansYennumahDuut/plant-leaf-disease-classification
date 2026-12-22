@@ -28,6 +28,22 @@ Test set: 7,802 images (2,161 healthy, 5,641 diseased). "Diseased" is the positi
 
 ![Confusion matrices, normalised by true class](results/comparison/confusion_matrices_all_models.png)
 
+### ROC-AUC on each data split
+
+| Model | Training | Validation | Test |
+|---|---|---|---|
+| Capsule Network | 0.99978 | 0.99939 | 0.99934 |
+| MobileNetV2 | > 0.99999 | > 0.99999 | 0.99999 |
+| ResNet50 | > 0.99999 | > 0.99999 | 0.99999 |
+| CapsNet, 10-epoch baseline | 0.99845 | 0.99732 | 0.99841 |
+
+Training images are scored without augmentation. Test AUC stays close to training AUC, so there
+is little sign of overfitting on this dataset. ROC curves per model:
+[CapsNet](results/models/capsnet/capsnet_roc_by_split.png),
+[MobileNetV2](results/models/mobilenetv2/mobilenetv2_roc_by_split.png),
+[ResNet50](results/models/resnet50/resnet50_roc_by_split.png),
+[CapsNet baseline](results/models/capsnet_baseline_10ep/capsnet_baseline_10ep_roc_by_split.png).
+
 Full write-up: [results report](results/Group22_PlantLeaf_Results_Report.docx). Per-model
 metrics, predictions and curves are in [`results/`](results/).
 
@@ -55,6 +71,7 @@ together with loading instructions and SHA-256 checksums. To test one, download 
 ├── train.py         training loop (AdamW, cosine LR, AMP, early stopping), then test
 ├── evaluate.py      metrics, confusion matrix, ROC curve, per-image predictions
 ├── compare.py       side-by-side table and comparison charts for all trained models
+├── roc_by_split.py  per-model ROC curves on the train, val and test splits
 ├── countimages.py   image counts per class / label
 ├── common.py        seeding, device selection, parameter counting
 ├── notebooks/
